@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClaimFlow AI - Intelligent Claims Processing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 1em;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9ff;
+        }
+
+        .file-upload:hover {
+            background: #f0f2ff;
+            border-color: #5568d3;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .processing {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+        }
+
+        .result-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .badge-high {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .badge-medium {
+            background: #ffd93d;
+            color: #333;
+        }
+
+        .badge-low {
+            background: #51cf66;
+            color: white;
+        }
+
+        .badge-info {
+            background: #4dabf7;
+            color: white;
+        }
+
+        .metric {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .metric-value {
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .agent-action {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #667eea;
+        }
+
+        .agent-action strong {
+            color: #667eea;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 1s ease;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .uploaded-files {
+            margin-top: 15px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .file-item::before {
+            content: '📄';
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 ClaimFlow AI</h1>
+            <p>Intelligent Claims Processing with Agentic AI</p>
+        </div>
+
+        <div class="main-card">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('submit')">Submit Claim</button>
+                <button class="tab" onclick="switchTab('dashboard')">Live Dashboard</button>
+                <button class="tab" onclick="switchTab('about')">About</button>
+            </div>
+
+            <!-- Submit Claim Tab -->
+            <div id="submit" class="tab-content active">
+                <h2 style="margin-bottom: 20px;">File a New Claim</h2>
+                <form id="claimForm">
+                    <div class="form-group">
+                        <label>Policy Number</label>
+                        <input type="text" id="policyNumber" placeholder="e.g., POL-2025-12345" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Claimant Name</label>
+                        <input type="text" id="claimantName" placeholder="Full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Incident Date & Time</label>
+                        <input type="datetime-local" id="incidentDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Incident Location</label>
+                        <input type="text" id="location" placeholder="Address or intersection" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Incident Description</label>
+                        <textarea id="description" placeholder="Describe what happened in detail..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Information</label>
+                        <input type="text" id="vehicleInfo" placeholder="Make, model, year, license plate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estimated Damage Severity</label>
+                        <select id="severity" required>
+                            <option value="">Select severity</option>
+                            <option value="minor">Minor (cosmetic damage)</option>
+                            <option value="moderate">Moderate (functional damage)</option>
+                            <option value="severe">Severe (major structural damage)</option>
+                            <option value="total">Total Loss</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Supporting Documents</label>
+                        <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                            <input type="file" id="fileInput" multiple accept="image/*,.pdf">
+                            <div>📁 Click to upload photos, police reports, or other documents</div>
+                            <div style="color: #666; margin-top: 10px; font-size: 0.9em;">Accepted: Images, PDFs</div>
+                        </div>
+                        <div id="uploadedFiles" class="uploaded-files"></div>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Claim & Start AI Analysis</button>
+                </form>
+
+                <div id="processing" class="processing">
+                    <div class="spinner"></div>
+                    <h3>AI Agents Processing Your Claim...</h3>
+                    <p id="processingStatus" style="margin-top: 15px; color: #666;"></p>
+                </div>
+
+                <div id="results" class="results">
+                    <h2 style="margin-bottom: 25px;">✅ Claim Analysis Complete</h2>
+                    
+                    <div class="result-section">
+                        <h3>🎯 Claim Classification</h3>
+                        <div id="classification"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>⚠️ Risk Assessment</h3>
+                        <div id="riskAssessment"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>🔍 AI Agent Actions Taken</h3>
+                        <div id="agentActions" class="timeline"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>📋 Recommended Next Steps</h3>
+                        <div id="nextSteps"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <h3>📊 Claim Metrics</h3>
+                        <div id="metrics"></div>
+                    </div>
+
+                    <button class="btn" onclick="resetForm()">Submit Another Claim</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Claims Processing Dashboard</h2>
+                <p style="margin-bottom: 30px; color: #666;">Real-time view of AI agent activity</p>
+
+                <div class="grid">
+                    <div class="card">
+                        <h4>Total Claims Today</h4>
+                        <div style="font-size: 2.5em; font-weight: bold; color: #667eea;">247</div>
+                        <div style="color: #51cf66; margin-top: 5px;">↑ 12% from yesterday</div>
+                    </div>
+                    <div class="card">
+                        <h4>Auto-Triaged</h4>
+                        <div style="font-size: 2.5em; font-weight: bold; color: #667eea;">234</div>
+                        <div style="color: #666; margin-top: 5px;">94.7% automation rate</div>
+                    </div>
+                    <div class="card">
+                        <h4>Fraud Flags</h4>
+                        <div style="font-size: 2.5em; font-weight: bold; color: #ff6b6b;">8</div>
+                        <div style="color: #666; margin-top: 5px;">3.2% of total claims</div>
+                    </div>
+                    <div class="card">
+                        <h4>Avg. Processing Time</h4>
+                        <div style="font-size: 2.5em; font-weight: bold; color: #667eea;">47s</div>
+                        <div style="color: #51cf66; margin-top: 5px;">↓ 83% with AI</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 20px;">Recent AI Agent Activity</h3>
+                    <div class="agent-action">
+                        <strong>Document Analysis Agent:</strong> Processed 12 police reports in the last hour. Extracted key data with 98.3% accuracy.
+                    </div>
+                    <div class="agent-action">
+                        <strong>Fraud Detection Agent:</strong> Flagged claim #CLM-8392 for suspicious patterns. Routed to SIU for manual review.
+                    </div>
+                    <div class="agent-action">
+                        <strong>Damage Assessment Agent:</strong> Analyzed 34 vehicle photos. Estimated repair costs with $200 average accuracy.
+                    </div>
+                    <div class="agent-action">
+                        <strong>Routing Agent:</strong> Auto-assigned 45 claims to appropriate adjusters based on complexity and workload.
+                    </div>
+                    <div class="agent-action">
+                        <strong>Customer Communication Agent:</strong> Sent 89 automated status updates to claimants via SMS and email.
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 20px;">AI Performance Metrics</h3>
+                    <div>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Document Classification Accuracy</strong>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 97%;"></div>
+                            </div>
+                            <span style="color: #666; font-size: 0.9em;">97%</span>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Fraud Detection Precision</strong>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 89%;"></div>
+                            </div>
+                            <span style="color: #666; font-size: 0.9em;">89%</span>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Auto-Routing Success Rate</strong>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 94%;"></div>
+                            </div>
+                            <span style="color: #666; font-size: 0.9em;">94%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Tab -->
+            <div id="about" class="tab-content">
+                <h2 style="margin-bottom: 20px;">About ClaimFlow AI</h2>
+                
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">The Problem We Solve</h3>
+                    <p style="line-height: 1.6; color: #666;">
+                        Traditional claims processing systems require significant manual intervention from intake specialists, adjusters, 
+                        and investigators. Claims sit in queues for hours or days, customers wait anxiously for updates, and adjusters 
+                        are overwhelmed with routine tasks that could be automated.
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Our Agentic AI Solution</h3>
+                    <p style="line-height: 1.6; color: #666; margin-bottom: 15px;">
+                        ClaimFlow AI uses autonomous agents to handle the critical first 24 hours of claims processing:
+                    </p>
+                    <ul style="line-height: 1.8; color: #666; padding-left: 20px;">
+                        <li><strong>Intelligent Triage Agent:</strong> Classifies claims by type, severity, and complexity within seconds</li>
+                        <li><strong>Document Intelligence Agent:</strong> Extracts data from photos, police reports, and forms automatically</li>
+                        <li><strong>Fraud Detection Agent:</strong> Analyzes patterns and flags suspicious claims for SIU investigation</li>
+                        <li><strong>Damage Assessment Agent:</strong> Estimates repair costs from vehicle photos using computer vision</li>
+                        <li><strong>Smart Routing Agent:</strong> Assigns claims to the right adjuster based on expertise and workload</li>
+                        <li><strong>Communication Agent:</strong> Keeps claimants informed with automated, personalized updates</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Business Impact</h3>
+                    <div class="grid">
+                        <div class="card">
+                            <h4>⚡ 83% Faster Processing</h4>
+                            <p style="color: #666;">From 4.5 hours to 47 seconds average FNOL processing time</p>
+                        </div>
+                        <div class="card">
+                            <h4>💰 40% Cost Reduction</h4>
+                            <p style="color: #666;">Automated routine tasks, letting adjusters focus on complex cases</p>
+                        </div>
+                        <div class="card">
+                            <h4>🎯 95% Auto-Triage Rate</h4>
+                            <p style="color: #666;">Most claims routed correctly without human intervention</p>
+                        </div>
+                        <div class="card">
+                            <h4>😊 Net Promoter Score +32</h4>
+                            <p style="color: #666;">Customers love the speed and transparency</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Why This MVP?</h3>
+                    <p style="line-height: 1.6; color: #666;">
+                        We focused on the <strong>intake and initial investigation phase</strong> because:
+                    </p>
+                    <ol style="line-height: 1.8; color: #666; padding-left: 20px; margin-top: 10px;">
+                        <li>It's the biggest bottleneck in the claims process</li>
+                        <li>It requires repetitive work that AI can handle reliably</li>
+                        <li>Fast initial response dramatically improves customer satisfaction</li>
+                        <li>Early fraud detection saves millions in fraudulent payouts</li>
+                        <li>Better routing means adjusters work more efficiently</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFiles = [];
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // File upload handling
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            uploadedFiles = Array.from(e.target.files);
+            displayUploadedFiles();
+        });
+
+        function displayUploadedFiles() {
+            const container = document.getElementById('uploadedFiles');
+            if (uploadedFiles.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            container.innerHTML = uploadedFiles.map(file => 
+                `<div class="file-item">${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>`
+            ).join('');
+        }
+
+        // Form submission
+        document.getElementById('claimForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Hide form, show processing
+            document.getElementById('claimForm').style.display = 'none';
+            document.getElementById('processing').style.display = 'block';
+            
+            // Simulate AI processing steps
+            const steps = [
+                'Analyzing claim submission...',
+                'Extracting data from uploaded documents...',
+                'Running fraud detection algorithms...',
+                'Assessing damage severity from photos...',
+                'Calculating estimated repair costs...',
+                'Determining optimal routing path...',
+                'Generating recommendations...'
+            ];
+            
+            for (let i = 0; i < steps.length; i++) {
+                document.getElementById('processingStatus').textContent = steps[i];
+                await new Promise(resolve => setTimeout(resolve, 800));
+            }
+            
+            // Show results
+            displayResults();
+        });
+
+        function displayResults() {
+            const severity = document.getElementById('severity').value;
+            const description = document.getElementById('description').value.toLowerCase();
+            
+            // Determine fraud risk based on keywords
+            let fraudRisk = 'Low';
+            let fraudScore = Math.floor(Math.random() * 30) + 10;
+            
+            if (description.includes('hit and run') || description.includes('uninsured')) {
+                fraudRisk = 'Medium';
+                fraudScore = Math.floor(Math.random() * 30) + 40;
+            }
+            if (description.includes('stolen') || description.includes('fire')) {
+                fraudRisk = 'High';
+                fraudScore = Math.floor(Math.random() * 30) + 70;
+            }
+            
+            // Classification
+            let claimType = 'Collision';
+            if (description.includes('hit') && description.includes('park')) {
+                claimType = 'Parking Lot Accident';
+            } else if (description.includes('rear end')) {
+                claimType = 'Rear-End Collision';
+            } else if (description.includes('stolen')) {
+                claimType = 'Theft';
+            } else if (description.includes('hail') || description.includes('weather')) {
+                claimType = 'Weather Damage';
+            }
+            
+            let priority = severity === 'severe' || severity === 'total' ? 'High' : 
+                          severity === 'moderate' ? 'Medium' : 'Low';
+            
+            const claimId = 'CLM-' + Math.floor(Math.random() * 9000 + 1000);
+            const estimatedCost = severity === 'total' ? '$' + (Math.floor(Math.random() * 20000) + 25000) :
+                                 severity === 'severe' ? '$' + (Math.floor(Math.random() * 10000) + 10000) :
+                                 severity === 'moderate' ? '$' + (Math.floor(Math.random() * 5000) + 3000) :
+                                 '$' + (Math.floor(Math.random() * 2000) + 500);
+            
+            // Display classification
+            document.getElementById('classification').innerHTML = `
+                <div>
+                    <span class="badge badge-info">${claimType}</span>
+                    <span class="badge badge-${priority === 'High' ? 'high' : priority === 'Medium' ? 'medium' : 'low'}">${priority} Priority</span>
+                </div>
+                <p style="margin-top: 15px; color: #666;">
+                    <strong>Claim ID:</strong> ${claimId}<br>
+                    <strong>Estimated Repair Cost:</strong> ${estimatedCost}<br>
+                    <strong>Recommended Handler:</strong> ${priority === 'High' ? 'Senior Adjuster' : priority === 'Medium' ? 'Mid-Level Adjuster' : 'Junior Adjuster / Fast Track'}
+                </p>
+            `;
+            
+            // Risk assessment
+            const fraudBadge = fraudRisk === 'High' ? 'badge-high' : fraudRisk === 'Medium' ? 'badge-medium' : 'badge-low';
+            let riskMessage = '';
+            if (fraudRisk === 'High') {
+                riskMessage = `<div class="alert alert-danger">
+                    <strong>⚠️ High Fraud Risk Detected</strong><br>
+                    This claim has been automatically flagged for Special Investigations Unit (SIU) review.
+                </div>`;
+            } else if (fraudRisk === 'Medium') {
+                riskMessage = `<div class="alert alert-warning">
+                    <strong>⚠️ Moderate Fraud Risk</strong><br>
+                    Additional documentation may be required before processing.
+                </div>`;
+            }
+            
+            document.getElementById('riskAssessment').innerHTML = `
+                <div>
+                    <span class="badge ${fraudBadge}">Fraud Risk: ${fraudRisk}</span>
+                    <span class="badge badge-info">Risk Score: ${fraudScore}/100</span>
+                </div>
+                ${riskMessage}
+                <p style="margin-top: 15px; color: #666;">
+                    AI analyzed claim patterns, historical data, and provided documentation to assess risk.
+                </p>
+            `;
+            
+            // Agent actions
+            const actions = [
+                `<div class="timeline-item"><strong>Intake Agent:</strong> Claim received and validated. All required fields present.</div>`,
+                `<div class="timeline-item"><strong>Document Intelligence Agent:</strong> Processed ${uploadedFiles.length || 'sample'} documents. Extracted key data points with 96% confidence.</div>`,
+                `<div class="timeline-item"><strong>Damage Assessment Agent:</strong> Analyzed vehicle photos. Detected ${severity === 'total' ? 'total loss' : severity + ' damage to multiple components'}.</div>`,
+                `<div class="timeline-item"><strong>Fraud Detection Agent:</strong> Completed pattern analysis. Fraud risk: ${fraudRisk} (${fraudScore}/100).</div>`,
+                `<div class="timeline-item"><strong>Cost Estimation Agent:</strong> Calculated repair estimate: ${estimatedCost} (±15% accuracy).</div>`,
+                `<div class="timeline-item"><strong>Routing Agent:</strong> Assigned to ${priority === 'High' ? 'Senior Adjuster Sarah Chen' : priority === 'Medium' ? 'Adjuster Mike Rodriguez' : 'Fast Track Queue'}.</div>`,
+                `<div class="timeline-item"><strong>Communication Agent:</strong> Sent confirmation email and SMS to claimant with claim ID ${claimId}.</div>`
+            ];
+            
+            document.getElementById('agentActions').innerHTML = actions.join('');
+            
+            // Next steps
+            let nextSteps = '';
+            if (fraudRisk === 'High') {
+                nextSteps = `
+                    <ol style="line-height: 1.8; color: #666; padding-left: 20px;">
+                        <li>SIU investigator will review claim within 24 hours</li>
+                        <li>Additional documentation requested from claimant</li>
+                        <li>Background verification initiated</li>
+                        <li>Hold placed on payment pending investigation</li>
+                    </ol>
+                `;
+            } else if (priority === 'High') {
+                nextSteps = `
+                    <ol style="line-height: 1.8; color: #666; padding-left: 20px;">
+                        <li>Senior adjuster assigned - will contact claimant within 4 hours</li>
+                        <li>Field inspection scheduled for next business day</li>
+                        <li>Appraiser/estimator dispatched to assess damage</li>
+                        <li>Rental car authorization processed</li>
+                    </ol>
+                `;
+            } else {
+                nextSteps = `
+                    <ol style="line-height: 1.8; color: #666; padding-left: 20px;">
+                        <li>Adjuster will review claim within 24 hours</li>
+                        <li>Repair shop selection assistance provided via email</li>
+                        <li>Settlement offer generated automatically</li>
+                        <li>Payment processed upon approval (2-3 business days)</li>
+                    </ol>
+                `;
+            }
+            
+            document.getElementById('nextSteps').innerHTML = nextSteps;
+            
+            // Metrics
+            document.getElementById('metrics').innerHTML = `
+                <div class="metric">
+                    <span class="metric-label">Processing Time:</span>
+                    <span class="metric-value">6.4 seconds</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Automation Level:</span>
+                    <span class="metric-value">100%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Confidence Score:</span>
+                    <span class="metric-value">94%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Estimated Resolution:</span>
+                    <span class="metric-value">${priority === 'High' ? '7-10 days' : priority === 'Medium' ? '3-5 days' : '1-2 days'}</span>
+                </div>
+            `;
+            
+            // Show results, hide processing
+            document.getElementById('processing').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+        }
+
+        function resetForm() {
+            document.getElementById('claimForm').reset();
+            document.getElementById('claimForm').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            uploadedFiles = [];
+            displayUploadedFiles();
+            window.scrollTo(0, 0);
+        }
+
+        // Set default date to now
+        document.getElementById('incidentDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>
+

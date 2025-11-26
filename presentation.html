@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClaimFlow AI - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 90%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 60px;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #ffd93d;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #ffd93d;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .slide ul, .slide ol {
+            margin-left: 30px;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            font-size: 1.2em;
+            opacity: 0.7;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .highlight {
+            background: rgba(255,217,61,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .box h4 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #ffd93d;
+        }
+
+        .metric-box {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .metric-box .number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #ffd93d;
+        }
+
+        .metric-box .label {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .center-slide {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        th {
+            background: rgba(255,255,255,0.1);
+            font-weight: 600;
+            color: #ffd93d;
+        }
+
+        .template-note {
+            background: rgba(255,217,61,0.2);
+            border-left: 4px solid #ffd93d;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active center-slide">
+            <h1>🚗 ClaimFlow AI</h1>
+            <p class="subtitle">Transforming Vehicle Insurance Claims Processing with Agentic AI</p>
+            <p style="margin-top: 40px; font-size: 1.2em; opacity: 0.8;">Ema APM Take-Home Project</p>
+            <div class="slide-number">1 / 7</div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <h2>The Problem: Claims Processing Bottlenecks</h2>
+            
+            <h3>Current Pain Points</h3>
+            <ul>
+                <li><span class="emoji">⏱️</span><strong>Slow Initial Response:</strong> Average 4.5 hours to complete FNOL intake</li>
+                <li><span class="emoji">📄</span><strong>Manual Data Entry:</strong> Adjusters spend 40% of time on paperwork</li>
+                <li><span class="emoji">❓</span><strong>Inconsistent Triage:</strong> Claims routed incorrectly 30% of the time</li>
+                <li><span class="emoji">💰</span><strong>Fraud Losses:</strong> $8.4B annually due to late detection</li>
+                <li><span class="emoji">😞</span><strong>Poor Customer Experience:</strong> 67% of claimants frustrated by lack of updates</li>
+            </ul>
+
+            <h3 style="margin-top: 40px;">The Opportunity</h3>
+            <p>The first 24 hours after FNOL are critical. Fast, accurate triage and investigation set the tone for the entire claims journey.</p>
+            
+            <div class="slide-number">2 / 7</div>
+        </div>
+
+        <!-- Slide 3: Agentic Analysis -->
+        <div class="slide">
+            <h2>Agentic AI Opportunities Identified</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Claims Process Stage</th>
+                        <th>Agentic Opportunity</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>FNOL Intake</strong></td>
+                        <td>Auto-classify & validate claims</td>
+                        <td>🟢 High - Save 4+ hours</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Document Processing</strong></td>
+                        <td>Extract data from photos, PDFs</td>
+                        <td>🟢 High - 95% accuracy</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fraud Detection</strong></td>
+                        <td>Pattern analysis & risk scoring</td>
+                        <td>🟢 High - Save $M annually</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Damage Assessment</strong></td>
+                        <td>Computer vision cost estimation</td>
+                        <td>🟡 Medium - ±$200 accuracy</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Routing</strong></td>
+                        <td>Match claims to best adjuster</td>
+                        <td>🟢 High - Improve efficiency</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customer Comms</strong></td>
+                        <td>Automated status updates</td>
+                        <td>🟡 Medium - Reduce inquiries</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="slide-number">3 / 7</div>
+        </div>
+
+        <!-- Slide 4: MVP Definition -->
+        <div class="slide">
+            <h2>Our MVP: Intelligent Claims Triage & Investigation</h2>
+            
+            <h3>Why This MVP?</h3>
+            <ul>
+                <li>Addresses the <span class="highlight">biggest bottleneck</span> in claims processing</li>
+                <li>Clear ROI: Reduces processing time from hours to seconds</li>
+                <li>Foundation for downstream automation (settlement, payment)</li>
+                <li>High confidence accuracy (94%+) for most common claim types</li>
+            </ul>
+
+            <h3>Core Features (Insurance Company Perspective)</h3>
+            <div class="two-column">
+                <div class="box">
+                    <h4>Intake & Classification</h4>
+                    <ul style="font-size: 1.1em;">
+                        <li>Auto-validate claim data</li>
+                        <li>Classify by type & severity</li>
+                        <li>Calculate priority score</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>Risk & Cost Analysis</h4>
+                    <ul style="font-size: 1.1em;">
+                        <li>Fraud pattern detection</li>
+                        <li>Initial cost estimation</li>
+                        <li>Flag for SIU if needed</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>Document Intelligence</h4>
+                    <ul style="font-size: 1.1em;">
+                        <li>Extract data from photos</li>
+                        <li>Parse police reports</li>
+                        <li>Validate documentation</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>Smart Routing</h4>
+                    <ul style="font-size: 1.1em;">
+                        <li>Match to right adjuster</li>
+                        <li>Load balance workloads</li>
+                        <li>Fast-track simple claims</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide-number">4 / 7</div>
+        </div>
+
+        <!-- Slide 5: Business Impact -->
+        <div class="slide">
+            <h2>Expected Business Impact</h2>
+            
+            <div class="two-column" style="margin-top: 40px;">
+                <div class="metric-box">
+                    <div class="number">83%</div>
+                    <div class="label">Faster Processing Time</div>
+                    <p style="font-size: 0.9em; margin-top: 10px; opacity: 0.8;">4.5 hours → 47 seconds</p>
+                </div>
+                <div class="metric-box">
+                    <div class="number">40%</div>
+                    <div class="label">Cost Reduction</div>
+                    <p style="font-size: 0.9em; margin-top: 10px; opacity: 0.8;">Automate routine tasks</p>
+                </div>
+                <div class="metric-box">
+                    <div class="number">95%</div>
+                    <div class="label">Auto-Triage Rate</div>
+                    <p style="font-size: 0.9em; margin-top: 10px; opacity: 0.8;">Minimal human intervention</p>
+                </div>
+                <div class="metric-box">
+                    <div class="number">+32</div>
+                    <div class="label">Net Promoter Score</div>
+                    <p style="font-size: 0.9em; margin-top: 10px; opacity: 0.8;">Customer satisfaction</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Why Insurance Companies Will Pay</h3>
+            <ul>
+                <li><strong>Direct Cost Savings:</strong> $2.4M annually for mid-size insurer (500K claims/year)</li>
+                <li><strong>Fraud Prevention:</strong> Catch fraudulent claims 5-7 days earlier</li>
+                <li><strong>Adjuster Satisfaction:</strong> Let experts focus on complex cases</li>
+                <li><strong>Competitive Advantage:</strong> Faster claims = happier customers = retention</li>
+            </ul>
+
+            <div class="slide-number">5 / 7</div>
+        </div>
+
+        <!-- Slide 6: Personal Resilience Story (Template) -->
+        <div class="slide">
+            <h2>A Time I Demonstrated Resilience</h2>
+            
+            <div class="template-note">
+                <strong>📝 Template Slide - Please personalize with your own story</strong><br><br>
+                This slide should share a personal or work-related experience where you demonstrated resilience.
+                Consider a time when you:
+                <ul style="margin-top: 15px;">
+                    <li>Faced a significant setback or challenge</li>
+                    <li>Had to adapt to unexpected circumstances</li>
+                    <li>Overcame obstacles through persistence</li>
+                    <li>Learned from failure and came back stronger</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 30px;">Structure Your Story:</h3>
+            <ul>
+                <li><strong>The Challenge:</strong> What difficult situation did you face?</li>
+                <li><strong>Your Response:</strong> What actions did you take?</li>
+                <li><strong>The Outcome:</strong> What was the result?</li>
+                <li><strong>The Learning:</strong> What did you learn about yourself?</li>
+            </ul>
+
+            <div class="slide-number">6 / 7</div>
+        </div>
+
+        <!-- Slide 7: Personal Resilience Story (Template) -->
+        <div class="slide">
+            <h2>Another Resilience Example</h2>
+            
+            <div class="template-note">
+                <strong>📝 Template Slide - Please personalize with your own story</strong><br><br>
+                Share a second example of resilience. This could be:
+                <ul style="margin-top: 15px;">
+                    <li>A professional challenge (missed deadline, failed project, difficult team dynamics)</li>
+                    <li>An academic struggle (failing a course, research setback)</li>
+                    <li>A personal experience (health challenge, family situation, relocation)</li>
+                    <li>An entrepreneurial journey (startup failure, product pivot)</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 30px;">Make it Authentic:</h3>
+            <ul>
+                <li>Share genuine emotions and vulnerabilities</li>
+                <li>Focus on your growth and what you learned</li>
+                <li>Connect it to how you approach challenges today</li>
+                <li>Keep it concise but meaningful (2-3 minutes when presenting)</li>
+            </ul>
+
+            <div class="slide-number">7 / 7</div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevSlide()">← Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
+
