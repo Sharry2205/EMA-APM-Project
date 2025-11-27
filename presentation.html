@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,16 +33,32 @@
             width: 90%;
             max-width: 1200px;
             height: 90%;
+            max-height: 90vh;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 20px;
-            padding: 60px;
+            padding: 40px;
             position: relative;
             animation: slideIn 0.5s ease;
+            overflow-y: auto;
         }
 
         .slide.active {
             display: flex;
             flex-direction: column;
+        }
+        
+        .slide::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .slide::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        .slide::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
         }
 
         @keyframes slideIn {
@@ -62,22 +79,22 @@
         }
 
         .slide h2 {
-            font-size: 2.5em;
-            margin-bottom: 30px;
+            font-size: 2em;
+            margin-bottom: 15px;
             color: #ffd93d;
         }
 
         .slide h3 {
-            font-size: 1.8em;
-            margin-top: 30px;
-            margin-bottom: 15px;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
             color: #ffd93d;
         }
 
         .slide p, .slide li {
-            font-size: 1.3em;
-            line-height: 1.6;
-            margin-bottom: 15px;
+            font-size: 1.05em;
+            line-height: 1.4;
+            margin-bottom: 8px;
         }
 
         .slide ul, .slide ol {
@@ -135,35 +152,40 @@
 
         .box {
             background: rgba(255,255,255,0.1);
-            padding: 25px;
+            padding: 18px;
             border-radius: 12px;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
         }
 
         .box h4 {
-            font-size: 1.5em;
-            margin-bottom: 15px;
+            font-size: 1.3em;
+            margin-bottom: 10px;
             color: #ffd93d;
+        }
+        
+        .box ul li {
+            font-size: 0.95em;
+            margin-bottom: 5px;
         }
 
         .metric-box {
             background: rgba(255,255,255,0.15);
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .metric-box .number {
-            font-size: 3em;
+            font-size: 2.5em;
             font-weight: bold;
             color: #ffd93d;
         }
 
         .metric-box .label {
-            font-size: 1.2em;
-            margin-top: 10px;
+            font-size: 1.05em;
+            margin-top: 8px;
         }
 
         .center-slide {
@@ -378,55 +400,62 @@
             <div class="slide-number">5 / 7</div>
         </div>
 
-        <!-- Slide 6: Personal Resilience Story (Template) -->
+        <!-- Slide 6: Personal Journey -->
         <div class="slide">
-            <h2>A Time I Demonstrated Resilience</h2>
+            <h2>💪 My Journey: When Plans Fall Apart</h2>
             
-            <div class="template-note">
-                <strong>📝 Template Slide - Please personalize with your own story</strong><br><br>
-                This slide should share a personal or work-related experience where you demonstrated resilience.
-                Consider a time when you:
-                <ul style="margin-top: 15px;">
-                    <li>Faced a significant setback or challenge</li>
-                    <li>Had to adapt to unexpected circumstances</li>
-                    <li>Overcame obstacles through persistence</li>
-                    <li>Learned from failure and came back stronger</li>
-                </ul>
-            </div>
+            <h3>The Moment Everything Changed</h3>
+            <p style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; line-height: 1.6;">
+                I still remember the day I learned I couldn't sit for campus placements. A bureaucratic issue with my college internship semester—
+                something I had no control over—suddenly made me ineligible. While my batchmates were preparing for interviews and discussing 
+                multiple offers, I had to accept a harsh reality: <strong>I would graduate unplaced.</strong>
+            </p>
 
-            <h3 style="margin-top: 30px;">Structure Your Story:</h3>
-            <ul>
-                <li><strong>The Challenge:</strong> What difficult situation did you face?</li>
-                <li><strong>Your Response:</strong> What actions did you take?</li>
-                <li><strong>The Outcome:</strong> What was the result?</li>
-                <li><strong>The Learning:</strong> What did you learn about yourself?</li>
-            </ul>
+            <h3>The Weight of Starting from Zero</h3>
+            <p style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; line-height: 1.6;">
+                There's a particular loneliness that comes with watching everyone around you move forward while you're stuck at the starting line. 
+                No safety net. No structured recruitment process. Just me, LinkedIn, and a growing list of "Connection Request Sent." 
+                I won't lie—it was terrifying. But I realized I had two choices: feel sorry for myself, or <strong>fight for every opportunity.</strong>
+            </p>
+
+            <h3>Building My Own Path</h3>
+            <p style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; line-height: 1.6;">
+                I started cold-emailing strangers. Reaching out to alumni I'd never met. Scrolling through company pages at midnight, 
+                crafting personalized messages. Every "No" stung, but every reply—even if it was just advice—felt like progress. 
+                I treated job searching like a full-time job: tracking applications in spreadsheets, learning from rejections, 
+                refining my approach. <strong>I refused to let one administrative mistake define my career.</strong>
+            </p>
 
             <div class="slide-number">6 / 7</div>
         </div>
 
-        <!-- Slide 7: Personal Resilience Story (Template) -->
+        <!-- Slide 7: The Journey Continues -->
         <div class="slide">
-            <h2>Another Resilience Example</h2>
+            <h2>🚀 The Breakthrough (And Why I'm Not Done)</h2>
             
-            <div class="template-note">
-                <strong>📝 Template Slide - Please personalize with your own story</strong><br><br>
-                Share a second example of resilience. This could be:
-                <ul style="margin-top: 15px;">
-                    <li>A professional challenge (missed deadline, failed project, difficult team dynamics)</li>
-                    <li>An academic struggle (failing a course, research setback)</li>
-                    <li>A personal experience (health challenge, family situation, relocation)</li>
-                    <li>An entrepreneurial journey (startup failure, product pivot)</li>
-                </ul>
-            </div>
+            <h3>The First Yes</h3>
+            <p style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; line-height: 1.6;">
+                After months of persistent outreach—hundreds of messages, dozens of coffee chats, countless rejections—
+                I finally got an offer. Someone believed in me enough to take a chance. That moment felt like validation: 
+                <strong>my effort mattered.</strong> The path I carved myself, messy and uncertain as it was, actually led somewhere.
+            </p>
 
-            <h3 style="margin-top: 30px;">Make it Authentic:</h3>
-            <ul>
-                <li>Share genuine emotions and vulnerabilities</li>
-                <li>Focus on your growth and what you learned</li>
-                <li>Connect it to how you approach challenges today</li>
-                <li>Keep it concise but meaningful (2-3 minutes when presenting)</li>
-            </ul>
+            <h3>Why I Haven't Stopped Looking</h3>
+            <p style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; line-height: 1.6;">
+                Getting that first opportunity didn't make me complacent—it made me hungrier. I've learned that opportunities 
+                aren't given; they're built through relationships, persistence, and timing. So I'm still reaching out to people. 
+                Still learning. Still exploring. Because <strong>one opportunity doesn't define me—my commitment to growth does.</strong> 
+                I want to work where I can make the biggest impact, and that means continuing to knock on doors until I find the perfect fit.
+            </p>
+
+            <h3>What This Experience Gave Me</h3>
+            <p style="background: rgba(255,255,255,0.1); padding: 18px; border-radius: 10px; line-height: 1.6;">
+                This journey taught me <strong>resilience</strong> in its truest form. I learned that setbacks don't define you—your response does. 
+                I discovered that networking isn't transactional; it's about genuine curiosity and building real connections. 
+                Most importantly, I learned to <strong>bet on myself</strong> even when circumstances didn't. I now approach challenges with 
+                confidence because I've proven to myself that I can create opportunities from nothing. That college placement system 
+                didn't break me—it forged me into someone stronger, more resourceful, and relentlessly determined.
+            </p>
 
             <div class="slide-number">7 / 7</div>
         </div>
